@@ -10,6 +10,7 @@ brew "mise"
 # Applications
 cask "ghostty"
 cask "1password", args: { appdir: "/Applications" }
+cask "1password-cli"
 cask "brave-browser"
 cask "visual-studio-code"
 cask "obsidian"
@@ -18,6 +19,7 @@ cask "claude"
 cask "claude-code"
 cask "hammerspoon"
 cask "appcleaner"
+cask "stablyai/orca/orca"
 
 # Fonts
 cask "font-hackgen-nerd"
