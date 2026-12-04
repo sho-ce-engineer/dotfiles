@@ -6,6 +6,7 @@ brew "stow"
 brew "gh"
 brew "git"
 brew "mise"
+brew "playwright-cli"
 
 # Applications
 cask "ghostty"
