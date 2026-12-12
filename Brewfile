@@ -21,6 +21,7 @@ cask "claude-code"
 cask "hammerspoon"
 cask "appcleaner"
 cask "stablyai/orca/orca"
+cask "discord"
 
 # Fonts
 cask "font-hackgen-nerd"
