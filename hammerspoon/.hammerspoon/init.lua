@@ -76,3 +76,24 @@ hs.hotkey.bind({"cmd", "alt", "shift"}, "pad9", snapTopThird)
 hs.hotkey.bind({"cmd", "alt", "shift"}, "pad6", snapMiddleThird)
 hs.hotkey.bind({"cmd", "alt", "shift"}, "pad3", snapBottomThird)
 hs.hotkey.bind({"cmd", "alt", "shift"}, "pad5", snapBottomTwoThirds)
+
+
+-- Discord: Enter で改行、Cmd+Enter で送信
+-- Karabiner が Discord を前面アプリとして認識できないため、ここで変換する
+-- 変数に入れておかないと、ガベージコレクションで監視が止まる
+discordEnterTap = hs.eventtap.new({hs.eventtap.event.types.keyDown}, function(event)
+  if event:getKeyCode() ~= hs.keycodes.map["return"] then return false end
+
+  local app = hs.application.frontmostApplication()
+  if not app or app:bundleID() ~= "com.hnc.Discord" then return false end
+
+  local flags = event:getFlags()
+  if flags.cmd then
+    flags.cmd = nil
+  else
+    flags.shift = true
+  end
+  event:setFlags(flags)
+  return false
+end)
+discordEnterTap:start()
