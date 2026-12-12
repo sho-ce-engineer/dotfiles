@@ -55,10 +55,6 @@ brew-cleanup:
 # Deploy all dotfile packages with GNU Stow
 dotfiles:
 	mkdir -p ~/.config ~/.claude
-	@if [ -d ~/.config/karabiner ] && [ ! -L ~/.config/karabiner ] && [ ! -e ~/.config/karabiner/karabiner.json ]; then \
-		echo "🧹 Removing empty Karabiner-Elements stub directory created by the installer..."; \
-		rm -rf ~/.config/karabiner; \
-	fi
 	@if [ -f ~/.hammerspoon/init.lua ] && [ ! -L ~/.hammerspoon/init.lua ] && [ ! -s ~/.hammerspoon/init.lua ]; then \
 		echo "🧹 Removing empty Hammerspoon init.lua stub created by the app..."; \
 		rm -f ~/.hammerspoon/init.lua; \
