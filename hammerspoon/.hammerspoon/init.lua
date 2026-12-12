@@ -78,14 +78,18 @@ hs.hotkey.bind({"cmd", "alt", "shift"}, "pad3", snapBottomThird)
 hs.hotkey.bind({"cmd", "alt", "shift"}, "pad5", snapBottomTwoThirds)
 
 
--- Discord: Enter で改行、Cmd+Enter で送信
--- Karabiner が Discord を前面アプリとして認識できないため、ここで変換する
+-- Claude と Discord: Enter で改行、Cmd+Enter で送信
+local enterAsNewlineApps = {
+  ["com.anthropic.claudefordesktop"] = true,
+  ["com.hnc.Discord"] = true,
+}
+
 -- 変数に入れておかないと、ガベージコレクションで監視が止まる
-discordEnterTap = hs.eventtap.new({hs.eventtap.event.types.keyDown}, function(event)
+enterKeyTap = hs.eventtap.new({hs.eventtap.event.types.keyDown}, function(event)
   if event:getKeyCode() ~= hs.keycodes.map["return"] then return false end
 
   local app = hs.application.frontmostApplication()
-  if not app or app:bundleID() ~= "com.hnc.Discord" then return false end
+  if not app or not enterAsNewlineApps[app:bundleID()] then return false end
 
   local flags = event:getFlags()
   if flags.cmd then
@@ -96,4 +100,7 @@ discordEnterTap = hs.eventtap.new({hs.eventtap.event.types.keyDown}, function(ev
   event:setFlags(flags)
   return false
 end)
-discordEnterTap:start()
+enterKeyTap:start()
+
+-- 止まるとキー変換が効かないので、ログイン時に自動で起動する
+hs.autoLaunch(true)

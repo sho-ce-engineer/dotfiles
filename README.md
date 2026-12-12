@@ -58,24 +58,3 @@ gh auth status
 ELECOM Hugeマウスの設定用アプリはbrew対応していないため、手動でDLしインストールする必要がある。
 設定は`~/dotfiles/other/ELECOMMOUSE.json`に格納されているため、インポートして使用
 エレコムマウスアシスタント:https://www.elecom.co.jp/support/download/peripheral/mouse/assistant/
-
----
-## 注意
-### karabiner.json の差分について
-`~/.config/karabiner` はdotfilesへのシンボリックリンクです。Karabiner-Elementsは
-プロファイルを切り替えるたびに`karabiner.json`を自動で書き戻すため、
-接続キーボードが変わると `selected` の位置が動き、差分として現れます。
-設定ファイル内の自動切替ルール（内蔵キーボード→`Default profile` /
-自作キーボード`Forty_Orth`→`Custom Keyboard`）による正常な挙動です。
-またKarabinerは保存時にファイル全体を自身のフォーマットで書き直します。
-
-この差分は**捨ててよい**（設定を意図的に変更した場合を除く）。
-
-```sh
-git restore karabiner/.config/karabiner/karabiner.json
-```
-
-ただしKarabinerが次に保存した時点で再び差分が出る。
-Karabinerはスペース4つで書き出すが、コミット済みの版はタブインデントのため、
-毎回ファイル全体（約320行）が差分として現れる。
-差分を`selected`の1〜2行だけに縮めたい場合は、スペース4つ版を一度コミットし直すこと。
