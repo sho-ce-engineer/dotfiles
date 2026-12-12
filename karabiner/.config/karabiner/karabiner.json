@@ -32,50 +32,6 @@
 								"type": "basic"
 							}
 						]
-					},
-					{
-						"description": "Claude Mac App: Enter for Newline, Cmd+Enter for Submit",
-						"manipulators": [
-							{
-								"conditions": [
-									{
-										"bundle_identifiers": [
-											"^com\\.anthropic\\.claudefordesktop$"
-										],
-										"type": "frontmost_application_if"
-									}
-								],
-								"description": "Command + Enter -> Enter (送信)",
-								"from": {
-									"key_code": "return_or_enter",
-									"modifiers": { "mandatory": ["command"] }
-								},
-								"to": [{ "key_code": "return_or_enter" }],
-								"type": "basic"
-							},
-							{
-								"conditions": [
-									{
-										"bundle_identifiers": [
-											"^com\\.anthropic\\.claudefordesktop$"
-										],
-										"type": "frontmost_application_if"
-									}
-								],
-								"description": "Enter -> Shift + Enter (改行)",
-								"from": {
-									"key_code": "return_or_enter",
-									"modifiers": { "optional": ["any"] }
-								},
-								"to": [
-									{
-										"key_code": "return_or_enter",
-										"modifiers": ["shift"]
-									}
-								],
-								"type": "basic"
-							}
-						]
 					}
 				]
 			},
@@ -104,50 +60,6 @@
 										"shell_command": "/Library/Application\\ Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli --select-profile 'Default profile'"
 									},
 									{ "from_event": true }
-								],
-								"type": "basic"
-							}
-						]
-					},
-					{
-						"description": "Claude Mac App: Enter for Newline, Cmd+Enter for Submit",
-						"manipulators": [
-							{
-								"conditions": [
-									{
-										"bundle_identifiers": [
-											"^com\\.anthropic\\.claudefordesktop$"
-										],
-										"type": "frontmost_application_if"
-									}
-								],
-								"description": "Command + Enter -> Enter (送信)",
-								"from": {
-									"key_code": "return_or_enter",
-									"modifiers": { "mandatory": ["command"] }
-								},
-								"to": [{ "key_code": "return_or_enter" }],
-								"type": "basic"
-							},
-							{
-								"conditions": [
-									{
-										"bundle_identifiers": [
-											"^com\\.anthropic\\.claudefordesktop$"
-										],
-										"type": "frontmost_application_if"
-									}
-								],
-								"description": "Enter -> Shift + Enter (改行)",
-								"from": {
-									"key_code": "return_or_enter",
-									"modifiers": { "optional": ["any"] }
-								},
-								"to": [
-									{
-										"key_code": "return_or_enter",
-										"modifiers": ["shift"]
-									}
 								],
 								"type": "basic"
 							}
